@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "Browzy Bot",
+  "version": "1.0.0",
+  "description": "Voice and hand-gesture controlled browser assistant.",
+  "permissions": ["storage", "tabs", "activeTab", "offscreen"],
+  "host_permissions": ["https://api.openai.com/*", "<all_urls>"],
+  "background": { "service_worker": "background.js" },
+  "action": {
+    "default_title": "Browzy Bot",
+    "default_popup": "popup.html"
+  },
+  "options_page": "options.html",
+  "content_scripts": [{
+    "matches": ["<all_urls>"],
+    "js": ["content.js"],
+    "run_at": "document_idle"
+  }],
+  "web_accessible_resources": [{
+    "resources": [
+      "assets/mediapipe/vision_bundle.mjs",
+      "assets/mediapipe/wasm/*",
+      "assets/mediapipe/hand_landmarker.task"
+    ],
+    "matches": ["<all_urls>"]
+  }]
+}
